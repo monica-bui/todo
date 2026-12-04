@@ -4,8 +4,29 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Todo for Mom</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
-  <h1>Todo for Mom</h1>
+  <main>
+    <h1>Todo for Mom</h1>
+    <form id="add-form">
+      <label for="task-text">New task</label>
+      <div class="add-row">
+        <input id="task-text" type="text" required>
+        <button type="submit">Add</button>
+      </div>
+    </form>
+
+    <div class="filters" role="group" aria-label="Filter tasks">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="active" aria-pressed="false">Active</button>
+      <button type="button" data-filter="done" aria-pressed="false">Done</button>
+    </div>
+    <p id="counter" role="status"></p>
+    <p id="memory-error" role="status" hidden>Tasks could not be saved in this browser.</p>
+    <ul id="task-list" aria-label="Tasks"></ul>
+    <p id="empty-message"></p>
+  </main>
 </body>
 </html>
