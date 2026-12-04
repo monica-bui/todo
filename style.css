@@ -124,6 +124,11 @@ button[type="submit"] {
   box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
 }
 
+.task-urgent {
+  background: color-mix(in srgb, var(--surface) 88%, var(--accent));
+  box-shadow: inset 0 0 0 2px var(--accent);
+}
+
 .task label {
   display: flex;
   flex: 1;
@@ -133,6 +138,16 @@ button[type="submit"] {
   min-height: 44px;
   overflow-wrap: anywhere;
   cursor: pointer;
+}
+
+@media (max-width: 420px) {
+  .task {
+    flex-wrap: wrap;
+  }
+
+  .task label {
+    flex-basis: 100%;
+  }
 }
 
 .task input {

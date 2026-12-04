@@ -28,7 +28,8 @@ function loadTasks() {
 
 function isTask(task) {
   return task && typeof task.text === "string" && task.text.trim() !== "" &&
-    typeof task.done === "boolean";
+    typeof task.done === "boolean" &&
+    (!Object.hasOwn(task, "urgent") || typeof task.urgent === "boolean");
 }
 
 function saveTasks() {
@@ -48,6 +49,7 @@ function showTasks() {
   const visibleTasks = tasks.filter((task) =>
     filter === "all" || task.done === (filter === "done")
   );
+  visibleTasks.sort((first, second) => Number(Boolean(second.urgent)) - Number(Boolean(first.urgent)));
   taskList.replaceChildren(...visibleTasks.map(makeTaskRow));
 
   const messages = {
@@ -60,11 +62,13 @@ function showTasks() {
   for (const button of filterButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
   }
+  return visibleTasks;
 }
 
 function makeTaskRow(task) {
   const row = document.createElement("li");
   row.className = "task";
+  row.classList.toggle("task-urgent", Boolean(task.urgent));
 
   const label = document.createElement("label");
   const checkbox = document.createElement("input");
@@ -74,30 +78,44 @@ function makeTaskRow(task) {
   text.textContent = task.text;
   label.append(checkbox, text);
 
+  const urgentButton = document.createElement("button");
+  urgentButton.type = "button";
+  urgentButton.className = "urgent-button";
+  urgentButton.textContent = "Urgent";
+  urgentButton.setAttribute("aria-label", "Urgent: " + task.text);
+  urgentButton.setAttribute("aria-pressed", String(Boolean(task.urgent)));
+
   const deleteButton = document.createElement("button");
   deleteButton.type = "button";
+  deleteButton.className = "delete-button";
   deleteButton.textContent = "Delete";
   deleteButton.setAttribute("aria-label", "Delete " + task.text);
-  row.append(label, deleteButton);
+  row.append(label, urgentButton, deleteButton);
 
   checkbox.addEventListener("change", () => {
     task.done = checkbox.checked;
-    updateAfterAction(row, "input", filter === "all");
+    updateAfterAction(row, "input", filter === "all" ? task : null);
+  });
+  urgentButton.addEventListener("click", () => {
+    task.urgent = !task.urgent;
+    updateAfterAction(row, ".urgent-button", task);
   });
   deleteButton.addEventListener("click", () => {
     tasks = tasks.filter((item) => item !== task);
-    updateAfterAction(row, "button", false);
+    updateAfterAction(row, ".delete-button");
   });
 
   return row;
 }
 
 // Actions
-function updateAfterAction(row, control, rowStaysVisible) {
+function updateAfterAction(row, control, taskToFocus) {
   const rowIndex = Array.from(taskList.children).indexOf(row);
   saveTasks();
-  showTasks();
-  const nextIndex = rowStaysVisible ? rowIndex : Math.min(rowIndex, taskList.children.length - 1);
+  const visibleTasks = showTasks();
+  const nextIndex = taskToFocus
+    ? visibleTasks.indexOf(taskToFocus)
+    : Math.min(rowIndex, visibleTasks.length - 1);
   const nextControl = taskList.children[nextIndex]?.querySelector(control);
   (nextControl || taskText).focus();
 }
@@ -110,7 +128,7 @@ form.addEventListener("submit", (event) => {
     return;
   }
 
-  tasks.push({ text, done: false });
+  tasks.push({ text, done: false, urgent: false });
   if (filter === "done") {
     filter = "active";
   }
