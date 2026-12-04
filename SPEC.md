@@ -18,6 +18,7 @@
 ## Done when
 
 - [ ] Mom can add and edit tasks and set due dates and reminders.
+- [ ] Mom can add up to five tasks in five seconds using one hand.
 - [ ] Mom can mark tasks as completed, see which tasks she has completed, and delete tasks.
 - [ ] Tasks are still there after a reload and after Mom closes and reopens the app.
 
