@@ -23,6 +23,8 @@
 - [ ] Tasks are still there after a reload and after Mom closes and reopens the app.
 - [ ] Mom can mark a task as urgent on her phone.
 - [ ] Urgent tasks appear before regular tasks.
+- [ ] Mom can type a keyword into a search box on her phone.
+- [ ] The task list updates as she types to show only tasks that match her search.
 
 ## Not now
 
@@ -36,3 +38,12 @@
 - When: Every morning when Mom plans her day.
 - Where: On her phone.
 - How: Urgent tasks appear first in the task list.
+
+### December 3, 2026 · Search tasks by keyword
+
+- Who: Mom.
+- What: Find a specific task by searching for a keyword.
+- Why: Mom's list is getting long, so it's hard to find the task she needs.
+- When: Whenever she needs to find a specific task.
+- Where: On her phone.
+- How: Mom types a keyword into a search box, and the list shows matching tasks as she types.
