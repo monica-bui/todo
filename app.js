@@ -51,9 +51,9 @@ function showTasks() {
   taskList.replaceChildren(...visibleTasks.map(makeTaskRow));
 
   const messages = {
-    all: "No tasks yet. Add one above.",
-    active: "No active tasks.",
-    done: "No completed tasks yet."
+    all: "Ready when you are, Mom. Add a task above.",
+    active: "You're all caught up, Mom!",
+    done: "Check off a task and it will show up here."
   };
   emptyMessage.textContent = visibleTasks.length ? "" : messages[filter];
 
