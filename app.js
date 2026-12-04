@@ -3,6 +3,7 @@
 const storageKey = "todo-app";
 const form = document.querySelector("#add-form");
 const taskText = document.querySelector("#task-text");
+const taskSearch = document.querySelector("#task-search");
 const taskList = document.querySelector("#task-list");
 const counter = document.querySelector("#counter");
 const emptyMessage = document.querySelector("#empty-message");
@@ -46,8 +47,10 @@ function showTasks() {
   const remaining = tasks.filter((task) => !task.done).length;
   counter.textContent = remaining === 1 ? "1 task left" : remaining + " tasks left";
 
+  const keyword = taskSearch.value.trim().toLowerCase();
   const visibleTasks = tasks.filter((task) =>
-    filter === "all" || task.done === (filter === "done")
+    (filter === "all" || task.done === (filter === "done")) &&
+    task.text.toLowerCase().includes(keyword)
   );
   visibleTasks.sort((first, second) => Number(Boolean(second.urgent)) - Number(Boolean(first.urgent)));
   taskList.replaceChildren(...visibleTasks.map(makeTaskRow));
@@ -57,7 +60,8 @@ function showTasks() {
     active: "You're all caught up, Mom!",
     done: "Check off a task and it will show up here."
   };
-  emptyMessage.textContent = visibleTasks.length ? "" : messages[filter];
+  const emptyText = keyword ? "No tasks match your search." : messages[filter];
+  emptyMessage.textContent = visibleTasks.length ? "" : emptyText;
 
   for (const button of filterButtons) {
     button.setAttribute("aria-pressed", String(button.dataset.filter === filter));
@@ -137,6 +141,8 @@ form.addEventListener("submit", (event) => {
   showTasks();
   taskText.focus();
 });
+
+taskSearch.addEventListener("input", showTasks);
 
 for (const button of filterButtons) {
   button.addEventListener("click", () => {

@@ -64,8 +64,19 @@ h1::after {
   margin-top: 16px;
 }
 
+.search {
+  margin-top: 16px;
+}
+
+#task-search {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+}
+
 button,
-#task-text {
+#task-text,
+#task-search {
   min-height: 44px;
   border: 1px solid var(--muted);
   border-radius: 12px;
